@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberKai Unlocked</title>
+<meta name="description" content="Nine security tools that run in your browser, five puzzles and 97 open-source projects. Free, with no sign-up and nothing to follow.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0605">
+<!-- Turns off fetch, XHR, WebSockets and beacons for this page, and form submission. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff4a2e'/%3E%3Cpath d='M16 8a5 5 0 0 1 2.6 9.3L20 24h-8l1.4-6.7A5 5 0 0 1 16 8z' fill='%23140807'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Saira+Extra+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tools</a>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="#top" aria-label="CyberKai Unlocked, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M16 8a5 5 0 0 1 2.6 9.3L20 24h-8l1.4-6.7A5 5 0 0 1 16 8z"/></svg>
+    <span>CyberKai <b>Unlocked</b></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#bench">Workbench</a><a href="#puzzles">Puzzles</a><a href="#library">Library</a><a href="#route">Start here</a><a href="#questions">Questions</a>
+  </nav>
+  <button id="sound" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="words">
+      <h1>Nothing here is locked</h1>
+      <p>Nine security tools that run in this tab, five puzzles to crack with them, and 97 open-source projects worth knowing. No sign-up, no countdown, nobody to follow first.</p>
+      <div class="row">
+        <a class="btn" href="#bench">Open the workbench</a>
+        <a class="btn ghost" href="#puzzles">Try a puzzle</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div id="lock" role="img" aria-label="A heavy steel padlock, sprung open, with light coming from its keyhole">
+        <svg viewBox="0 0 400 460" aria-hidden="true">
+          <defs><linearGradient id="b" x1="0" x2="1"><stop stop-color="#7a2116"/><stop offset=".5" stop-color="#2a1512"/><stop offset="1" stop-color="#80431d"/></linearGradient><linearGradient id="s" x1="0" x2="1"><stop stop-color="#e58a72"/><stop offset=".5" stop-color="#5a4540"/><stop offset="1" stop-color="#f0b27a"/></linearGradient></defs>
+          <path d="M118 210V110a82 82 0 0 1 164 0v40" fill="none" stroke="url(#s)" stroke-width="34" stroke-linecap="round"/>
+          <rect x="60" y="200" width="280" height="230" rx="42" fill="url(#b)"/><rect x="84" y="222" width="232" height="186" rx="30" fill="#180d0b"/>
+          <circle cx="200" cy="312" r="46" fill="none" stroke="url(#s)" stroke-width="8"/><path d="M200 284a16 16 0 0 1 9 29l5 27h-28l5-27a16 16 0 0 1 9-29z" fill="#ff7a33"/>
+        </svg>
+      </div>
+      <div class="under"><button id="snap" type="button">Lock it</button><span id="lamps">Solve a puzzle to light a lamp</span></div>
+    </div>
+  </section>
+
+  <section class="bento" aria-label="What’s here">
+    <a class="card fire" href="#bench"><h2>Drop in a file, a token or a log</h2><p>Everything is worked out on your own machine. Nothing you paste is uploaded.</p><span class="go">Go to the workbench <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+    <a class="card" href="#puzzles"><h2>Five puzzles</h2><p>A break-in, a forged token and a photo that isn’t one.</p><span class="go">Take the case</span></a>
+    <a class="card" href="#library"><h2>97 projects</h2><p>Each with its first command and a prompt to learn it.</p><span class="go">Search them</span></a>
+  </section>
+
+  <section id="bench">
+    <div class="head"><h2>The workbench</h2><p>Each tool opens with a sample so you can see what it does. Replace it with your own.</p></div>
+    <div class="card bench"><div id="tabs" role="tablist" aria-label="Tools" aria-orientation="vertical"></div><div id="panels"></div></div>
+  </section>
+
+  <section id="puzzles">
+    <div class="head"><h2>Five puzzles, one lock</h2><p>All the evidence is on this page and the workbench can crack every one. Each answer lights a lamp on the padlock.</p></div>
+    <div id="cases"></div>
+    <div id="done" class="card fire" hidden><h2>All five lamps are lit</h2><p>You decoded, investigated, inspected and didn’t trust a filename. That’s the job.</p><div class="row"><a class="btn dark" target="_blank" rel="noopener" id="share" href="#">Post it on X</a><button class="btn dark" type="button" id="reset">Start over</button></div></div>
+  </section>
+
+  <section id="library">
+    <div class="head"><h2>The library</h2><p>Real repositories, checked against GitHub on <span id="checked"></span>. Use the scanning and attacking ones only on systems you own or have written permission to test.</p></div>
+    <div class="find">
+      <div class="search"><label for="q">Search the library</label><input id="q" type="search" placeholder="Try “subdomain” or “android”" autocomplete="off"></div>
+      <div><label for="sort">Sort by</label><select id="sort"><option value="stars">Most stars</option><option value="name">Name</option><option value="pushed">Recently updated</option></select></div>
+    </div>
+    <div id="cats" role="group" aria-label="Category"></div>
+    <p id="count" aria-live="polite"></p>
+    <div id="tools"></div>
+    <div class="more"><button id="all" class="btn ghost" type="button">Show all</button></div>
+    <div class="card kit"><div><h3>Your kit</h3><p id="kitline"></p></div><div class="row"><button class="btn" type="button" id="kitcopy">Copy as Markdown</button><button class="btn ghost" type="button" id="kitsave">Download .md</button></div></div>
+  </section>
+
+  <section id="route">
+    <div class="head"><h2>Where to start</h2><p>If you’re new, go in this order. Every step is free, and the practice targets run on your own machine.</p></div>
+    <ol id="steps"></ol>
+  </section>
+
+  <section id="made">
+    <div class="head"><h2>Built by me, open to you</h2></div>
+    <div class="pair">
+      <a class="card" href="https://github.com/D3v4nshPat3l/ReconTitan" target="_blank" rel="noopener"><h3>ReconTitan</h3><p>Checks what a domain exposes to the internet and keeps the evidence behind every finding. Reports come out as PDF.</p><span class="go">See it on GitHub</span></a>
+      <a class="card" href="https://d3v4nshpat3l.github.io/HexForgeStudio/" target="_blank" rel="noopener"><h3>Hex Forge Studio</h3><p>A hex editor and file forensics bench that runs in the browser. Use it when the File check here isn’t enough.</p><span class="go">Open the app</span></a>
+    </div>
+    <div class="card me"><img src="me.jpg" alt="CyberKai" width="120" height="120" loading="lazy"><div><h3>I’m CyberKai</h3><p>I study cyber security and post about news, setups, open source and what I break in my lab.</p></div><div class="row"><a class="btn" href="https://x.com/cobrasec1337" target="_blank" rel="noopener">@cobrasec1337 on X</a><a class="btn ghost" href="https://v3n0m.medium.com" target="_blank" rel="noopener">Medium</a><a class="btn ghost" href="https://github.com/D3v4nshPat3l" target="_blank" rel="noopener">GitHub</a></div></div>
+  </section>
+
+  <section id="questions">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="card faq">
+      <details open><summary>Does anything I paste get sent somewhere?</summary><p>No. The tools are plain JavaScript running in your tab, and the page’s security policy switches off the usual ways a script sends data out: fetch, XHR, WebSockets and beacons. Fonts come from Google Fonts and the 3D padlock’s code from jsDelivr, so those two see an ordinary page visit. Don’t take my word for it: open your browser’s network tab and watch.</p></details>
+      <details><summary>What does the page remember?</summary><p>Your saved tools and solved puzzles, in this browser only. What you type into the workbench is gone when you close the tab.</p></details>
+      <details><summary>Can I scan any website with these tools?</summary><p>No. Scanning or attacking a system without permission is illegal in most countries, whatever your intentions. Use your own machines, the practice labs in the library, or a bug bounty programme that lists the target as in scope.</p></details>
+      <details><summary>What are the AI prompts for?</summary><p>Learning a tool faster. Each one asks an assistant to explain the first command piece by piece and set you an exercise. Check what it says against the project’s own documentation, because assistants do get flags wrong.</p></details>
+      <details><summary>A command didn’t work. What now?</summary><p>Tools change their options between versions. Run it with --help, then check the README. If the entry here is wrong, tell me on X and I’ll fix it.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><p>Made by CyberKai. Free to use, no strings.</p><p><a href="https://x.com/cobrasec1337" target="_blank" rel="noopener">X</a> <a href="https://v3n0m.medium.com" target="_blank" rel="noopener">Medium</a> <a href="https://github.com/D3v4nshPat3l" target="_blank" rel="noopener">GitHub</a> <a href="#top">Back to top</a></p></footer>
+<div id="toast" role="status"></div>
+
+<script src="tools.js"></script>
+<script src="bench.js"></script>
+<script src="app.js"></script>
+<script src="lock.js"></script>
+</body>
+</html>

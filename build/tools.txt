@@ -1,0 +1,98 @@
+# category | name | owner/repo | what it does | first command
+recon|Amass|owasp-amass/amass|Maps an organisation's external attack surface from dozens of sources|amass enum -d example.com
+recon|Subfinder|projectdiscovery/subfinder|Finds subdomains from passive sources, fast|subfinder -d example.com
+recon|httpx|projectdiscovery/httpx|Checks which hosts are alive and what they run|httpx -l subs.txt -title -tech-detect -status-code
+recon|dnsx|projectdiscovery/dnsx|Resolves and filters big lists of DNS names|dnsx -l subs.txt -a -resp
+recon|naabu|projectdiscovery/naabu|Quick port scanner that feeds other tools|naabu -host 10.10.10.10
+recon|Katana|projectdiscovery/katana|Crawls a site, including JavaScript routes|katana -u http://10.10.10.10
+recon|gau|lc/gau|Pulls known URLs from web archives|gau example.com
+recon|waybackurls|tomnomnom/waybackurls|Lists every URL the Wayback Machine saw|echo example.com | waybackurls
+recon|assetfinder|tomnomnom/assetfinder|Tiny, simple subdomain finder|assetfinder --subs-only example.com
+recon|gowitness|sensepost/gowitness|Screenshots web pages so you can triage by eye|gowitness scan single -u https://example.com
+recon|ReconTitan|D3v4nshPat3l/ReconTitan|External assessment with evidence for every finding and a PDF report|./recontitan example.com --profile recon
+osint|theHarvester|laramies/theHarvester|Collects emails, names and subdomains for a domain|theHarvester -d example.com -b crtsh
+osint|SpiderFoot|smicallef/spiderfoot|Automates OSINT collection and links the results|python3 ./sf.py -l 127.0.0.1:5001
+osint|Sherlock|sherlock-project/sherlock|Checks where a username exists|sherlock your_username
+osint|Maigret|soxoj/maigret|Builds a report from a single username|maigret your_username
+osint|Holehe|megadose/holehe|Shows which sites an email is registered on|holehe you@example.com
+osint|GHunt|mxrch/GHunt|Investigates the public side of a Google account|ghunt email you@gmail.com
+osint|Recon-ng|lanmaster53/recon-ng|Modular recon framework with a familiar console|./recon-ng
+osint|ExifTool|exiftool/exiftool|Reads the metadata hidden in photos and files|exiftool photo.jpg
+osint|Awesome OSINT|jivoi/awesome-osint|The long reading list for everything else|git clone https://github.com/jivoi/awesome-osint
+network|Nmap|nmap/nmap|The port scanner. Learn this one first|nmap -sV -sC 10.10.10.10
+network|RustScan|bee-san/RustScan|Finds open ports quickly, then hands over to Nmap|rustscan -a 10.10.10.10
+network|masscan|robertdavidgraham/masscan|Scans huge ranges at high speed|sudo masscan -p1-1000 10.10.10.10 --rate 1000
+network|Wireshark|wireshark/wireshark|Opens network captures packet by packet|tshark -r capture.pcap -q -z conv,ip
+network|tcpdump|the-tcpdump-group/tcpdump|Captures traffic from the command line|sudo tcpdump -i eth0 -w capture.pcap
+network|Scapy|secdev/scapy|Builds and reads packets in Python|sudo scapy
+network|bettercap|bettercap/bettercap|Network and wireless testing toolkit|sudo bettercap -iface eth0
+network|NetExec|Pennyw0rth/NetExec|Checks Windows networks over SMB, LDAP and more|nxc smb 10.10.10.10
+network|Impacket|fortra/impacket|Python classes and scripts for Windows protocols|smbclient.py user@10.10.10.10
+network|enum4linux-ng|cddmp/enum4linux-ng|Pulls users and shares from SMB hosts|enum4linux-ng -A 10.10.10.10
+network|BloodHound|SpecterOps/BloodHound|Draws attack paths through Active Directory|bloodhound-cli install
+web|ZAP|zaproxy/zaproxy|Intercepting proxy and web scanner, fully open source|zap.sh
+web|mitmproxy|mitmproxy/mitmproxy|Reads and edits web traffic in a terminal|mitmproxy
+web|ffuf|ffuf/ffuf|Fuzzes paths, parameters and hosts|ffuf -u http://10.10.10.10/FUZZ -w words.txt
+web|feroxbuster|epi052/feroxbuster|Finds hidden folders, recursively|feroxbuster -u http://10.10.10.10
+web|gobuster|OJ/gobuster|Brute-forces folders, DNS names and vhosts|gobuster dir -u http://10.10.10.10 -w words.txt
+web|Nuclei|projectdiscovery/nuclei|Runs community templates for known issues|nuclei -u http://10.10.10.10
+web|Nikto|sullo/nikto|Classic web server checker|nikto -h http://10.10.10.10
+web|sqlmap|sqlmapproject/sqlmap|Detects and proves SQL injection|sqlmap -u "http://10.10.10.10/item?id=1" --batch
+web|Dalfox|hahwul/dalfox|Finds and verifies XSS|dalfox url "http://10.10.10.10/?q=test"
+web|WhatWeb|urbanadventurer/WhatWeb|Identifies the technology behind a site|whatweb 10.10.10.10
+web|wafw00f|EnableSecurity/wafw00f|Detects which firewall sits in front of a site|wafw00f https://example.com
+web|testssl.sh|testssl/testssl.sh|Checks a server's TLS setup in detail|./testssl.sh example.com
+forensics|Autopsy|sleuthkit/autopsy|Full disk forensics with a graphical interface|autopsy
+forensics|The Sleuth Kit|sleuthkit/sleuthkit|Command-line disk and file-system forensics|fls -r disk.img
+forensics|Volatility 3|volatilityfoundation/volatility3|Reads processes and secrets out of a memory dump|vol -f memory.raw windows.pslist
+forensics|Plaso|log2timeline/plaso|Builds one timeline from hundreds of sources|log2timeline.py --storage-file timeline.plaso disk.img
+forensics|Binwalk|ReFirmLabs/binwalk|Finds files hidden inside firmware|binwalk firmware.bin
+forensics|Hayabusa|Yamato-Security/hayabusa|Turns Windows event logs into a threat timeline|hayabusa csv-timeline -d logs/ -o timeline.csv
+forensics|Chainsaw|WithSecureLabs/chainsaw|Searches Windows event logs quickly|chainsaw search mimikatz -i evtx_logs/
+forensics|oletools|decalage2/oletools|Pulls macros out of Office files|olevba document.docm
+forensics|YARA|VirusTotal/yara|Matches files against malware patterns|yara rules.yar suspicious.bin
+forensics|Velociraptor|Velocidex/velociraptor|Hunts across many machines at once|velociraptor gui
+forensics|Hex Forge Studio Pro|D3v4nshPat3l/HexForgeStudio|Hex editor and file forensics in the browser|git clone https://github.com/D3v4nshPat3l/HexForgeStudio
+reversing|Ghidra|NationalSecurityAgency/ghidra|Decompiles binaries back into readable code|./ghidraRun
+reversing|radare2|radareorg/radare2|Reverse engineering from the terminal|r2 -A ./binary
+reversing|Cutter|rizinorg/cutter|Friendly graphical reversing, built on Rizin|cutter ./binary
+reversing|x64dbg|x64dbg/x64dbg|Debugger for Windows programs|x64dbg.exe sample.exe
+reversing|pwndbg|pwndbg/pwndbg|Makes GDB pleasant for exploit work|pwndbg ./binary
+reversing|GEF|hugsy/gef|One-file upgrade for GDB|gdb -q ./binary
+reversing|pwntools|Gallopsled/pwntools|Python library for CTF exploits|pwn checksec ./binary
+reversing|angr|angr/angr|Solves paths through a binary for you|python3 -c "import angr; print(angr.Project('./binary').arch)"
+reversing|jadx|skylot/jadx|Turns Android apps back into Java|jadx -d out app.apk
+reversing|Apktool|iBotPeaches/Apktool|Unpacks and rebuilds Android apps|apktool d app.apk
+reversing|Frida|frida/frida|Hooks into running apps|frida-ps -U
+reversing|FLOSS|mandiant/flare-floss|Extracts hidden strings from malware|floss sample.bin
+reversing|capa|mandiant/capa|Explains what a program can do|capa sample.bin
+crypto|CyberChef|gchq/CyberChef|Drag-and-drop decoding for almost anything|docker run -it -p 127.0.0.1:8080:8080 ghcr.io/gchq/cyberchef:latest
+crypto|John the Ripper|openwall/john|Cracks password hashes, many formats|john --wordlist=words.txt hashes.txt
+crypto|hashcat|hashcat/hashcat|GPU hash cracking|hashcat -m 0 -a 0 hashes.txt words.txt
+crypto|Name That Hash|bee-san/Name-That-Hash|Tells you what kind of hash you have|nth --text "5f4dcc3b5aa765d61d8327deb882cf99"
+crypto|haiti|noraj/haiti|Hash identifier with hashcat and John codes|haiti 5f4dcc3b5aa765d61d8327deb882cf99
+crypto|RsaCtfTool|RsaCtfTool/RsaCtfTool|Attacks weak RSA keys in CTFs|RsaCtfTool --publickey key.pub --private
+crypto|zsteg|zed-0xff/zsteg|Finds data hidden in PNG and BMP files|zsteg image.png
+crypto|Stegseek|RickdeJager/stegseek|Cracks steghide files quickly|stegseek image.jpg words.txt
+crypto|SecLists|danielmiessler/SecLists|The wordlists everyone uses|git clone --depth 1 https://github.com/danielmiessler/SecLists
+defence|Wazuh|wazuh/wazuh|Open-source SIEM and endpoint monitoring|sudo systemctl status wazuh-manager
+defence|Suricata|OISF/suricata|Network intrusion detection|suricata -r capture.pcap -l logs/
+defence|Zeek|zeek/zeek|Turns traffic into searchable logs|zeek -r capture.pcap
+defence|Sigma|SigmaHQ/sigma|Shared detection rules for any SIEM|git clone https://github.com/SigmaHQ/sigma
+defence|osquery|osquery/osquery|Ask your operating system questions in SQL|osqueryi "SELECT pid, name FROM processes LIMIT 10;"
+defence|Lynis|CISOfy/lynis|Audits a Linux machine and suggests fixes|sudo lynis audit system
+defence|Trivy|aquasecurity/trivy|Scans containers and code for known flaws|trivy fs .
+defence|Gitleaks|gitleaks/gitleaks|Finds secrets committed to git|gitleaks git .
+defence|TruffleHog|trufflesecurity/trufflehog|Finds leaked keys and checks if they work|trufflehog filesystem .
+defence|Semgrep|semgrep/semgrep|Finds bugs in source code by pattern|semgrep scan --config auto
+defence|Prowler|prowler-cloud/prowler|Checks cloud accounts against best practice|prowler aws
+labs|Juice Shop|juice-shop/juice-shop|A deliberately broken web shop to attack|docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+labs|DVWA|digininja/DVWA|Classic vulnerable app with difficulty levels|docker compose up -d
+labs|WebGoat|WebGoat/WebGoat|Guided web security lessons|docker run -it -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 webgoat/webgoat
+labs|Vulhub|vulhub/vulhub|Real vulnerabilities, ready to run in Docker|docker compose up -d
+labs|GOAD|Orange-Cyberdefense/GOAD|A full Active Directory lab to break|./goad.sh
+labs|CloudGoat|RhinoSecurityLabs/cloudgoat|Vulnerable AWS scenarios|cloudgoat config aws
+labs|PEASS-ng|peass-ng/PEASS-ng|Finds privilege escalation paths on a lab box|./linpeas.sh
+labs|GTFOBins|GTFOBins/GTFOBins.github.io|Looks up what a Unix binary can be abused for|sudo -l
+labs|PayloadsAllTheThings|swisskyrepo/PayloadsAllTheThings|Reference notes for every bug class|git clone --depth 1 https://github.com/swisskyrepo/PayloadsAllTheThings
+labs|Metasploit|rapid7/metasploit-framework|The standard framework for proving known flaws|msfconsole
