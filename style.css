@@ -5,6 +5,7 @@
   --well: rgba(8, 4, 3, .62); --good: #a9d6b4; --big: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--night); }
 body { margin: 0; color: var(--ink); font: 17px/1.55 "Hanken Grotesk", system-ui, sans-serif; overflow-x: clip; }
 .glow { position: fixed; inset: 0; z-index: -2; background: radial-gradient(60vw 70vh at -5% 30%, rgba(196, 30, 18, .42), transparent 70%), radial-gradient(55vw 60vh at 105% 95%, rgba(196, 98, 18, .34), transparent 70%), radial-gradient(40vw 40vh at 70% -10%, rgba(120, 30, 18, .3), transparent 70%); }

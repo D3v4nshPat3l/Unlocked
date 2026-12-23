@@ -1,0 +1,16 @@
+name: Suggest a tool
+description: Point me to an open-source security project that belongs in the library
+title: "Add: "
+labels: [enhancement]
+body:
+  - type: input
+    id: repo
+    attributes: { label: GitHub link, placeholder: "https://github.com/owner/project" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: What does it do, and who is it for? }
+    validations: { required: true }
+  - type: input
+    id: cmd
+    attributes: { label: A good first command }

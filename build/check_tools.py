@@ -1,4 +1,4 @@
-"""Check every repo in tools.txt against GitHub, then write ../tools.js.
+"""Check every repo in tools.txt against GitHub, then write ../tools.js and the list in ../README.md.
 
 Needs the GitHub CLI signed in. Usage: python check_tools.py
 Repos that are missing are printed and left out of the site.
@@ -42,4 +42,18 @@ with open(os.path.join(HERE, '..', 'tools.js'), 'w', encoding='utf-8') as f:
     f.write('// Written by build/check_tools.py. Edit build/tools.txt instead.\n')
     f.write(f'const CHECKED = "{datetime.date.today().isoformat()}";\nconst TOOLS = [\n')
     f.write(',\n'.join('  ' + json.dumps(t, ensure_ascii=False) for t in tools) + '\n];\n')
+
+CATS = dict(recon='Recon', osint='OSINT', network='Network', web='Web', forensics='Forensics', reversing='Reversing',
+            crypto='Crypto and passwords', defence='Defence', labs='Practice labs')
+out = ''
+for key, label in CATS.items():
+    some = [t for t in tools if t['cat'] == key]
+    out += f'<details>\n<summary><b>{label}</b>, {len(some)} projects</summary>\n\n| Project | What it does |\n| :-- | :-- |\n'
+    out += ''.join(f"| [{t['name']}](https://github.com/{t['repo']}) | {t['what']} |\n" for t in some) + '\n</details>\n'
+path = os.path.join(HERE, '..', 'README.md')
+readme = open(path, encoding='utf-8').read()
+start, end = '<!-- library:start -->', '<!-- library:end -->'
+readme = readme.split(start)[0] + start + '\n' + out + end + readme.split(end)[1]
+with open(path, 'w', encoding='utf-8', newline='\n') as f:
+    f.write(readme)
 print(len(tools), 'tools written')
