@@ -62,7 +62,7 @@ The log analyser counts the responses, then shows the exact lines that look wron
 
 <img src=".github/assets/log-scan.svg" width="100%" alt="Animation: a scan bar moves down a server log and flags one address that was given the .env file">
 
-The same sample in the real tool:
+The full sample in the real tool:
 
 <img src=".github/assets/tool-logs.webp" width="100%" alt="The log analyser showing response counts, busiest addresses and three flagged requests">
 
