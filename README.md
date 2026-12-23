@@ -394,6 +394,10 @@ Tools change their options between versions. Try <code>--help</code>, then the p
 - **Found a mistake?** [Report it](https://github.com/D3v4nshPat3l/Unlocked/issues/new/choose).
 - **Found it useful?** A star helps other learners find it.
 
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, as long as you keep the copyright notice. My photo, `me.jpg`, isn't included, so please swap it for your own. The projects in the library have their own licences.
+
 <img src=".github/assets/divider.svg" width="100%" alt="">
 
 <div align="center">
